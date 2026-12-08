@@ -16,3 +16,16 @@
 | FR-012         | The system shall support configurable alarm thresholds.                                |
 | FR-013         | The system shall support simulated device failures for testing purposes.               |
 | FR-014         | The system shall associate each measurement with a timestamp.                          |
+
+## Sensor Device - Acceptance Criteria
+
+| ID     | Expected behaviour                                                   |
+| ------ | -------------------------------------------------------------------- |
+| AC-001 | A newly created sensor has the supplied device ID.                   |
+| AC-002 | A newly created sensor is disconnected by default.                   |
+| AC-003 | Connecting a sensor changes its connection state to True.            |
+| AC-004 | Disconnecting a sensor changes its connection state to False.        |
+| AC-005 | Connecting an already connected sensor leaves it connected.          |
+| AC-006 | Disconnecting an already disconnected sensor leaves it disconnected. |
+| AC-007 | Multiple sensor objects maintain independent connection states.      |
+| AC-008 | Connecting or disconnecting does not change the device ID.           |
