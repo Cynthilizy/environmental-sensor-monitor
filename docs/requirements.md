@@ -29,3 +29,18 @@
 | AC-006 | Disconnecting an already disconnected sensor leaves it disconnected. |
 | AC-007 | Multiple sensor objects maintain independent connection states.      |
 | AC-008 | Connecting or disconnecting does not change the device ID.           |
+
+## Environmental Measurement Generation — Acceptance Criteria
+
+| ID     | Expected behaviour                                                                 |
+| ------ | ---------------------------------------------------------------------------------- |
+| AC-009 | A connected sensor can generate a measurement.                                     |
+| AC-010 | A disconnected sensor cannot generate a measurement and raises a RuntimeError.     |
+| AC-011 | Temperature is generated within -40 to 60 °C.                                      |
+| AC-012 | Relative humidity is generated within 0 to 100%.                                   |
+| AC-013 | Atmospheric pressure is generated within 800 to 1100 hPa.                          |
+| AC-014 | Each measurement contains a valid UTC timestamp in ISO 8601 format.                |
+| AC-015 | Each measurement contains the originating sensor's device ID.                      |
+| AC-016 | All three measurement values are floats rounded to two decimal places.             |
+| AC-017 | Each measurement returns a dictionary containing all five required fields.         |
+| AC-018 | Measurement generation does not change the sensor's connection state or device ID. |
