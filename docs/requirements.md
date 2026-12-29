@@ -44,3 +44,21 @@
 | AC-016 | All three measurement values are floats rounded to two decimal places.             |
 | AC-017 | Each measurement returns a dictionary containing all five required fields.         |
 | AC-018 | Measurement generation does not change the sensor's connection state or device ID. |
+
+## Measurement Validation - Acceptance Criteria
+
+| ID     | Expected behaviour                                                                   |
+| ------ | ------------------------------------------------------------------------------------ |
+| AC-019 | Accept a valid measurement dictionary.                                               |
+| AC-020 | Reject input that is not of dictionary type.                                         |
+| AC-021 | Reject measurements with missing required keys.                                      |
+| AC-022 | Reject invalid, empty or whitespace-only device IDs.                                 |
+| AC-023 | Reject invalid timestamps or timestamps without a zero UTC offset.                   |
+| AC-024 | Reject measurement values that are not of type float.                                |
+| AC-025 | Reject temperature values outside the range of −40 to 60 °C.                         |
+| AC-026 | Reject humidity values outside the range of 0 to 100%.                               |
+| AC-027 | Reject pressure values outside the range of 800 to 1100 hPa.                         |
+| AC-028 | Accept measurement values at their minimum boundaries.                               |
+| AC-029 | Accept measurement values at their maximum boundaries.                               |
+| AC-030 | Reject non-finite measurement values (NaN, positive infinity and negative infinity). |
+| AC-031 | Ensure validation does not modify the original measurement dictionary.               |
