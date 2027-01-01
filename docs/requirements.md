@@ -62,3 +62,54 @@
 | AC-029 | Accept measurement values at their maximum boundaries.                               |
 | AC-030 | Reject non-finite measurement values (NaN, positive infinity and negative infinity). |
 | AC-031 | Ensure validation does not modify the original measurement dictionary.               |
+
+## Configurable Thresholds - Specifications
+
+### Default Alarm Thresholds
+
+| Parameter   | Unit | Valid Measurement Range | Minimum Threshold | Maximum Threshold |
+| ----------- | ---- | ----------------------- | ----------------- | ----------------- |
+| Temperature | °C   | -40 to 60               | 10.0              | 35.0              |
+| Humidity    | %    | 0 to 100                | 30.0              | 70.0              |
+| Pressure    | hPa  | 800 to 1100             | 950.0             | 1050.0            |
+
+### Configuration Validation Rules
+
+| ID     | Specification                                                            |
+| ------ | ------------------------------------------------------------------------ |
+| CS-001 | Configuration shall be loaded from a JSON file.                          |
+| CS-002 | Configuration shall contain temperature, humidity and pressure sections. |
+| CS-003 | Each parameter shall contain min and max thresholds.                     |
+| CS-004 | Threshold values shall be integers or floats, excluding Booleans.        |
+| CS-005 | Threshold values shall be finite.                                        |
+| CS-006 | Minimum threshold shall be strictly less than maximum threshold.         |
+| CS-007 | Thresholds shall remain within the permitted measurement ranges.         |
+| CS-008 | Missing configuration files shall raise FileNotFoundError.               |
+| CS-009 | Malformed JSON shall raise JSONDecodeError.                              |
+| CS-010 | Invalid configuration content shall raise ValueError.                    |
+| CS-011 | Thresholds shall be changeable without modifying Python source code.     |
+
+## Configurable Thresholds - Acceptance Criteria
+
+Requirement: FR-012
+
+| ID     | Expected behaviour                                                                            |
+| ------ | --------------------------------------------------------------------------------------------- |
+| AC-032 | Successfully load a valid JSON configuration file.                                            |
+| AC-033 | Retrieve configured minimum and maximum thresholds for each environmental parameter.          |
+| AC-034 | Reject configuration with an invalid structure.                                               |
+| AC-035 | Reject configuration with missing environmental parameters.                                   |
+| AC-036 | Reject configuration with missing minimum or maximum thresholds.                              |
+| AC-037 | Reject threshold values that are not valid numeric types.                                     |
+| AC-038 | Reject non-finite threshold values.                                                           |
+| AC-039 | Reject configurations where minimum threshold exceeds maximum threshold.                      |
+| AC-040 | Reject configurations where minimum and maximum thresholds are equal.                         |
+| AC-041 | Reject thresholds outside the permitted measurement ranges.                                   |
+| AC-042 | Accept thresholds at the permitted measurement boundaries.                                    |
+| AC-043 | Raise FileNotFoundError when the configuration file does not exist.                           |
+| AC-044 | Raise JSONDecodeError when the configuration file contains malformed JSON.                    |
+| AC-045 | Successfully load modified thresholds without changing Python source code.                    |
+| AC-046 | Reject unsupported environmental parameter names with ValueError.                             |
+| AC-047 | Reject non-string parameter arguments with ValueError.                                        |
+| AC-048 | Modifying a retrieved minimum or maximum threshold shall not modify the stored configuration. |
+| AC-049 | Automatically validate the loaded configuration during object initialization.                 |

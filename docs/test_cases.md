@@ -134,3 +134,94 @@ MT-019 through MT-055
 All previously implemented sensor connection and measurement
 generation functionalities behaved as expected. No regressions
 were observed following the implementation of measurement validation.
+
+## 4. Configurable Thresholds
+
+### Test Environment
+
+- Operating system: Windows
+- Python version: 3.11.3
+- Test method: Manual verification
+- Test script: main.py
+- Execution date: 2027-01-01
+
+### Test Results
+
+MT-056 through MT-090
+
+| Test ID | Requirement ID | Acceptance Criteria ID | Description                                          | Expected Result                                                                             | Actual Result                                                                                                                                                  | Status |
+| ------- | -------------- | ---------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| MT-056  | FR-012         | AC-032                 | Initialize valid threshold configuration             | Valid JSON configuration loads successfully.                                                | Configuration loaded with temperature 10.0–35.0, humidity 30.0–70.0 and pressure 950.0–1050.0.                                                                 | PASS   |
+| MT-057  | FR-012         | AC-033                 | Retrieve temperature thresholds                      | Retrieved minimum and maximum match the JSON file.                                          | Retrieved thresholds matched the JSON file.                                                                                                                    | PASS   |
+| MT-058  | FR-012         | AC-033                 | Retrieve humidity thresholds                         | Retrieved minimum and maximum match the JSON file.                                          | Retrieved thresholds matched the JSON file.                                                                                                                    | PASS   |
+| MT-059  | FR-012         | AC-033                 | Retrieve pressure thresholds                         | Retrieved minimum and maximum match the JSON file.                                          | Retrieved thresholds matched the JSON file.                                                                                                                    | PASS   |
+| MT-060  | FR-012         | AC-034                 | Verify list as configuration root                    | ValueError is raised for a non-dictionary root.                                             | ValueError caught; file not a dictionary.                                                                                                                      | PASS   |
+| MT-061  | FR-012         | AC-034                 | Verify non-dictionary parameter section              | ValueError is raised for a non-dictionary section.                                          | ValueError caught; file parameter not a dictionary.                                                                                                            | PASS   |
+| MT-062  | FR-012         | AC-035                 | Verify missing temperature section                   | ValueError is raised for the missing parameter.                                             | ValueError caught; temperature key missing.                                                                                                                    | PASS   |
+| MT-063  | FR-012         | AC-035                 | Verify missing humidity section                      | ValueError is raised for the missing parameter.                                             | ValueError caught; humidity key missing.                                                                                                                       | PASS   |
+| MT-064  | FR-012         | AC-035                 | Verify missing pressure section                      | ValueError is raised for the missing parameter.                                             | ValueError caught; pressure key missing.                                                                                                                       | PASS   |
+| MT-065  | FR-012         | AC-036                 | Verify missing temperature min                       | ValueError is raised for a missing threshold key.                                           | ValueError: temperature does not contain min or max.                                                                                                           | PASS   |
+| MT-066  | FR-012         | AC-036                 | Verify missing temperature max                       | ValueError is raised for a missing threshold key.                                           | ValueError: temperature does not contain min or max.                                                                                                           | PASS   |
+| MT-067  | FR-012         | AC-037                 | Verify string temperature minimum                    | ValueError is raised for an invalid numeric type.                                           | ValueError: temperature's min is not a valid number.                                                                                                           | PASS   |
+| MT-068  | FR-012         | AC-037                 | Verify boolean humidity maximum                      | ValueError is raised for an invalid numeric type.                                           | ValueError: humidity's max is not a valid number.                                                                                                              | PASS   |
+| MT-069  | FR-012         | AC-037                 | Verify list pressure minimum                         | ValueError is raised for an invalid numeric type.                                           | ValueError: pressure's min is not a valid number.                                                                                                              | PASS   |
+| MT-070  | FR-012         | AC-037                 | Verify null temperature maximum                      | ValueError is raised for an invalid numeric type.                                           | ValueError: temperature's max is not a valid number.                                                                                                           | PASS   |
+| MT-071  | FR-012         | AC-037                 | Verify valid integer thresholds                      | Configuration containing valid integer thresholds is accepted.                              | Initialization succeeded; valid file accepted.                                                                                                                 | PASS   |
+| MT-072  | FR-012         | AC-038                 | Verify NaN humidity minimum                          | ValueError is raised for a non-finite threshold.                                            | ValueError: humidity's min is not a valid number.                                                                                                              | PASS   |
+| MT-073  | FR-012         | AC-038                 | Verify Positive infinity temperature maximum         | ValueError is raised for a non-finite threshold.                                            | ValueError: temperature's max is not a valid number.                                                                                                           | PASS   |
+| MT-074  | FR-012         | AC-038                 | Verify Negative infinity pressure minimum            | ValueError is raised for a non-finite threshold.                                            | ValueError: pressure's min is not a valid number.                                                                                                              | PASS   |
+| MT-075  | FR-012         | AC-039, AC-049         | Verify minimum exceeds maximum during initialization | Temperature minimum 35.0 and maximum 10.0 are rejected automatically during initialization. | ValueError: temperature's min is greater or equal to max.                                                                                                      | PASS   |
+| MT-076  | FR-012         | AC-040                 | Verify minimum equals maximum                        | Temperature minimum and maximum of 25.0 are rejected.                                       | ValueError: temperature's min is greater or equal to max.                                                                                                      | PASS   |
+| MT-077  | FR-012         | AC-041                 | Verify temperature min outside permitted range       | Threshold -40.01 is rejected with ValueError.                                               | ValueError: temperature's min or max is outside accepted range.                                                                                                | PASS   |
+| MT-078  | FR-012         | AC-041                 | Verify temperature max outside permitted range       | Threshold 60.01 is rejected with ValueError.                                                | ValueError: temperature's min or max is outside accepted range.                                                                                                | PASS   |
+| MT-079  | FR-012         | AC-041                 | Verify humidity min outside permitted range          | Threshold -0.01 is rejected with ValueError.                                                | ValueError: humidity's min or max is outside accepted range.                                                                                                   | PASS   |
+| MT-080  | FR-012         | AC-041                 | Verify humidity max outside permitted range          | Threshold 100.01 is rejected with ValueError.                                               | ValueError: humidity's min or max is outside accepted range.                                                                                                   | PASS   |
+| MT-081  | FR-012         | AC-041                 | Verify pressure min outside permitted range          | Threshold 799.99 is rejected with ValueError.                                               | ValueError: pressure's min or max is outside accepted range.                                                                                                   | PASS   |
+| MT-082  | FR-012         | AC-041                 | Verify pressure max outside permitted range          | Threshold 1100.01 is rejected with ValueError.                                              | ValueError: pressure's min or max is outside accepted range.                                                                                                   | PASS   |
+| MT-083  | FR-012         | AC-042                 | Verify all permitted threshold boundaries            | Temperature -40.0–60.0, humidity 0.0–100.0 and pressure 800.0–1100.0 are accepted.          | Initialization succeeded; all permitted boundary values accepted.                                                                                              | PASS   |
+| MT-084  | FR-012         | AC-043                 | Initialize using nonexistent configuration file      | FileNotFoundError is raised.                                                                | FileNotFoundError raised for no_file.json.                                                                                                                     | PASS   |
+| MT-085  | FR-012         | AC-044                 | Initialize using malformed JSON file                 | JSONDecodeError is raised.                                                                  | JSONDecodeError caught.                                                                                                                                        | PASS   |
+| MT-086  | FR-012         | AC-045                 | Load modified configuration thresholds               | A new configuration object loads the modified JSON file without Python source changes.      | Both configuration comparisons passed. Modified values: temperature 10.0–35.0, humidity 30.0–70.0, pressure 850.0–1050.0; original object retained its values. | PASS   |
+| MT-087  | FR-012         | AC-046                 | Retrieve unsupported environmental parameter         | ValueError is raised for wind_speed.                                                        | ValueError: Invalid parameter wind_speed.                                                                                                                      | PASS   |
+| MT-088  | FR-012         | AC-047                 | Retrieve thresholds using non-string argument        | ValueError is raised for integer argument 1234.                                             | ValueError: Invalid parameter 1234.                                                                                                                            | PASS   |
+| MT-089  | FR-012         | AC-048                 | Modify retrieved minimum threshold                   | Changing retrieved temperature minimum to 5.0 leaves stored minimum unchanged.              | Comparison passed; newly retrieved minimum matched the original and dictionaries differed.                                                                     | PASS   |
+| MT-090  | FR-012         | AC-048                 | Modify retrieved maximum threshold                   | Changing retrieved humidity maximum to 85.0 leaves stored maximum unchanged.                | Comparison passed; newly retrieved maximum matched the original and dictionaries differed.                                                                     | PASS   |
+
+### Test Execution Summary
+
+- Total test cases: 35
+- Passed: 35
+- Failed: 0
+- Pass rate: 100%
+- Acceptance criteria verified: 18/18 (AC-032 through AC-049)
+- Overall result: PASS
+
+AC-049 is covered by MT-075, which verifies automatic validation during initialization without an explicit validation method call.
+
+### Regression Testing
+
+- Execution date: 2027-01-01
+- Test cases: MT-001 through MT-055
+- Total test cases: 55
+- Passed: 55
+- Failed: 0
+- Overall result: PASS
+
+All previously implemented sensor connection, measurement generation and measurement validation functionalities behaved as expected. No regressions were observed following the implementation of configurable thresholds.
+
+### Full Test Execution Summary
+
+- Test cases: MT-001 through MT-090
+- Total test cases: 90
+- Passed: 90
+- Failed: 0
+- Pass rate: 100%
+- Overall result: PASS
+
+### Testing Notes
+
+- Results are based on the reported manual execution, including visual inspection where no explicit PASS message is printed.
+- MT-060 through MT-064 report predefined exception descriptions; exact exception messages were not independently checked by the script.
+- MT-071 is recorded as passed based on the reported integer-threshold test; the output alone does not establish the input types.
+- MT-086 compares loaded configuration dictionaries directly rather than retrieving the modified values through get_thresholds().
+- Acceptance criteria coverage and test pass rate do not represent source code coverage.
