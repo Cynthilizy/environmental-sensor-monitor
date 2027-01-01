@@ -1,0 +1,14 @@
+{
+    "temperature": {
+        "min": 10.0,
+        "max": 35.0
+    },
+    "humidity": {
+        "min": 30.0,
+        "max": 70.0
+    },
+    "pressure": {
+        "min": 950.0,
+        "max": 1050.0
+    }
+}
